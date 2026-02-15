@@ -1,0 +1,19 @@
+# Default benchmark configuration
+# Override via --config flag or individual CLI arguments
+
+# --- CPU Benchmark Settings ---
+cpu:
+  nstep: 10000          # Number of simulation steps per rollout
+  nthread: 1            # Number of parallel rollout threads
+  npoolthread: 0        # Engine-internal thread pool size (0 = disabled)
+  ctrl_noise_std: 0.01  # Control noise amplitude [0.0, 1.0]
+  ctrl_noise_rate: 0.1  # Noise convergence rate [0.0, 1.0]
+
+# --- MJX (GPU) Benchmark Settings ---
+mjx:
+  nstep: 1000           # Steps per rollout
+  batch_size: 1024      # Number of parallel rollouts
+  unroll_steps: 1       # Loop unroll length for XLA
+  solver: "cg"          # Constraint solver: "cg" or "newton"
+  iterations: 1         # Solver iterations
+  ls_iterations: 4      # Linesearch iterations

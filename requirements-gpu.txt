@@ -1,0 +1,4 @@
+# GPU-accelerated benchmarking (MJX) dependencies
+# Install these in addition to requirements.txt
+mujoco-mjx>=3.0.0
+jax[cuda12]>=0.4.20
